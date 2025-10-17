@@ -19,41 +19,33 @@ const CHAT_SCRIPT: Message[] = [
   {
     id: 1,
     sender: "customer",
-    text: "I've been waiting 30 minutes and my issue still isn't fixed!",
-    sentiment: -0.85,
+    text: "I've been waiting for my order for three days! This is really frustrating — no one is giving me updates!",
+    sentiment: -0.78,
     tone: "Angry 😡",
     escalation: "High"
   },
   {
     id: 2,
     sender: "agent",
-    text: "I completely understand your frustration, let's fix this immediately.",
-    sentiment: -0.12,
+    text: "I'm really sorry for the delay — I completely understand how upsetting this is. Let me check your order right away.",
+    sentiment: -0.32,
     tone: "Calm",
     escalation: "Low"
   },
   {
     id: 3,
     sender: "customer",
-    text: "Finally! Someone who gets it. What do I need to do?",
-    sentiment: 0.45,
-    tone: "Neutral",
+    text: "Okay, but I just want to know when I'll actually get it.",
+    sentiment: 0.05,
+    tone: "Curious / Neutral",
     escalation: "Low"
   },
   {
     id: 4,
     sender: "agent",
-    text: "I've reviewed your account and found the issue. I'm applying the fix right now - this will take just 2 minutes.",
-    sentiment: 0.65,
+    text: "Your order is already in transit and should arrive tomorrow. I'll personally follow up to confirm once it's delivered.",
+    sentiment: 0.64,
     tone: "Reassuring",
-    escalation: "None"
-  },
-  {
-    id: 5,
-    sender: "customer",
-    text: "Thank you so much! That's exactly what I needed.",
-    sentiment: 0.92,
-    tone: "Happy 😊",
     escalation: "None"
   }
 ];
@@ -79,7 +71,7 @@ export const ChatPanel = ({ onMessageSent, isActive }: ChatPanelProps) => {
     <div className="flex flex-col h-full">
       <div className="p-4 border-b border-border bg-card/50">
         <h2 className="text-lg font-semibold">Live Customer Chat</h2>
-        <p className="text-sm text-muted-foreground">Support Ticket #48291</p>
+        <p className="text-sm text-muted-foreground">Support Ticket #82947 - Delivery Delay</p>
       </div>
       
       <div className="flex-1 overflow-y-auto p-4 space-y-4">

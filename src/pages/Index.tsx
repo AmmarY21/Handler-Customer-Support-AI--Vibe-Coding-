@@ -15,11 +15,10 @@ interface Message {
 }
 
 const SUGGESTIONS = {
-  1: "Start with empathy + reassurance. Example: 'I completely understand your frustration, let's fix this immediately.'",
-  2: "Great! Sentiment improved. Continue with calm, solution-focused language.",
-  3: "Customer is responding positively. Provide clear next steps and timeline.",
-  4: "Excellent! Maintain reassuring tone and confirm resolution timeline.",
-  5: "Perfect ending. Thank the customer for their patience."
+  1: "Start with empathy and reassurance. Acknowledge the frustration before explaining. Suggested reply: 'I'm really sorry for the delay — I completely understand how upsetting this is. Let me check your order right away.'",
+  2: "De-escalation detected. Sentiment improved to -0.32. Next advice: Maintain a calm, confident tone and give a clear timeline.",
+  3: "Tone: Curious / Neutral. Suggested reply: 'Your order is already in transit and should arrive tomorrow. I'll personally follow up to confirm once it's delivered.'",
+  4: "Sentiment improved to +0.64. AHT reduction: 21%. Resolution achieved ✅ Customer calmed down."
 };
 
 const Index = () => {
@@ -34,14 +33,14 @@ const Index = () => {
     
     // Update metrics based on message
     if (message.id === 2) {
-      setAhtReduction(23);
-      setEmpathyScore(88);
+      setAhtReduction(21);
+      setEmpathyScore(85);
     } else if (message.id === 4) {
-      setEmpathyScore(92);
+      setEmpathyScore(89);
     }
 
     // Show summary after last message
-    if (message.id === 5) {
+    if (message.id === 4) {
       setTimeout(() => setShowSummary(true), 3000);
     }
   }, []);
@@ -77,8 +76,8 @@ const Index = () => {
 
           <div className="bg-card/50 border border-border rounded-xl p-6 backdrop-blur-sm">
             <p className="text-foreground leading-relaxed">
-              Watch Handler analyze customer sentiment in real-time, provide AI-powered suggestions, 
-              and help agents reduce Average Handle Time while improving customer satisfaction.
+              Watch Handler analyze a delivery delay scenario in real-time, detecting customer frustration,
+              providing AI-powered suggestions, and helping agents reduce Average Handle Time while improving satisfaction.
             </p>
           </div>
 
@@ -92,15 +91,15 @@ const Index = () => {
 
           <div className="grid grid-cols-3 gap-4 pt-4">
             <div className="p-4 rounded-lg bg-card/30 border border-border/50">
-              <p className="text-2xl font-bold text-accent">-23%</p>
+              <p className="text-2xl font-bold text-accent">-21%</p>
               <p className="text-xs text-muted-foreground mt-1">AHT Reduction</p>
             </div>
             <div className="p-4 rounded-lg bg-card/30 border border-border/50">
-              <p className="text-2xl font-bold text-primary">92%</p>
+              <p className="text-2xl font-bold text-primary">89%</p>
               <p className="text-xs text-muted-foreground mt-1">Empathy Score</p>
             </div>
             <div className="p-4 rounded-lg bg-card/30 border border-border/50">
-              <p className="text-2xl font-bold text-accent">+177%</p>
+              <p className="text-2xl font-bold text-accent">+182%</p>
               <p className="text-xs text-muted-foreground mt-1">Sentiment Gain</p>
             </div>
           </div>
