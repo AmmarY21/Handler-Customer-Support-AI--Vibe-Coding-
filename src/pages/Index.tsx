@@ -15,10 +15,16 @@ interface Message {
 }
 
 const SUGGESTIONS = {
-  1: "Start with empathy and reassurance. Acknowledge the frustration before explaining. Suggested reply: 'I'm really sorry for the delay — I completely understand how upsetting this is. Let me check your order right away.'",
-  2: "De-escalation detected. Sentiment improved to -0.32. Next advice: Maintain a calm, confident tone and give a clear timeline.",
-  3: "Tone: Curious / Neutral. Suggested reply: 'Your order is already in transit and should arrive tomorrow. I'll personally follow up to confirm once it's delivered.'",
-  4: "Sentiment improved to +0.64. AHT reduction: 21%. Resolution achieved ✅ Customer calmed down."
+  1: "🔎 Detected: Frustrated 😠 | Sentiment: -0.79 | Escalation: High\n💡 Advice: Lead with empathy and immediate reassurance before explaining.\n💬 Suggested reply: 'I'm really sorry for the delay — I completely understand how frustrating this is. Let me check your order status right away.'",
+  2: "✅ De-escalation detected | Sentiment improved to -0.40\n💡 Next advice: Maintain calm tone, confirm you're taking ownership.",
+  3: "📊 Tone: Concerned | Sentiment: -0.52\n💡 Advice: Acknowledge inconvenience + validate express shipping expectation.\n💬 Suggested reply: 'You're absolutely right — express shipping should be faster. I'll check with the delivery partner immediately to see what caused the delay.'",
+  4: "💬 Empathy detected | Sentiment rising to -0.22\n💡 Next advice: Provide partial information to show progress and reliability.",
+  5: "🔎 Detected: Nervous 😟 | Sentiment: -0.28 | Escalation: Medium\n💡 Advice: Reassure reliability and communicate clearly.\n💬 Suggested reply: 'I completely understand your concern. I just checked — your package is still with our courier and marked as In Transit. It's not lost, and I'll make sure you receive an update today.'",
+  6: "✅ Reassurance detected | Sentiment improved to +0.05\n💡 Next advice: Give a clear timeline and action to close the loop.",
+  7: "📊 Tone: Neutral | Sentiment: +0.12\n💡 Advice: Be specific + show personal commitment.\n💬 Suggested reply: 'The courier confirmed it's arriving tomorrow before 6 PM. I'll personally monitor your delivery and message you once it's confirmed delivered.'",
+  8: "✅ Trust rebuilt | Sentiment rising to +0.44\n💡 Next advice: End on a friendly, human tone to reinforce satisfaction.",
+  9: "💡 Detected: Positive 😊 | Sentiment: +0.74\n💬 Advice: Reinforce trust and close with appreciation.\n💬 Suggested reply: 'I really appreciate your patience! I'll keep you updated tomorrow and make sure your delivery arrives smoothly.'",
+  10: "🟢 Final Sentiment: +0.86\n⏱ AHT reduced by: 25%\n💬 Escalation resolved: Yes\n🌟 Customer satisfaction: Recovered and strengthened\n💡 Key Actions: Empathy + ownership + timeline clarity + follow-up"
 };
 
 const Index = () => {
@@ -33,14 +39,23 @@ const Index = () => {
     
     // Update metrics based on message
     if (message.id === 2) {
-      setAhtReduction(21);
-      setEmpathyScore(85);
+      setAhtReduction(8);
+      setEmpathyScore(78);
     } else if (message.id === 4) {
-      setEmpathyScore(89);
+      setAhtReduction(15);
+      setEmpathyScore(82);
+    } else if (message.id === 6) {
+      setAhtReduction(20);
+      setEmpathyScore(86);
+    } else if (message.id === 8) {
+      setAhtReduction(25);
+      setEmpathyScore(90);
+    } else if (message.id === 10) {
+      setEmpathyScore(93);
     }
 
     // Show summary after last message
-    if (message.id === 4) {
+    if (message.id === 10) {
       setTimeout(() => setShowSummary(true), 3000);
     }
   }, []);
@@ -91,15 +106,15 @@ const Index = () => {
 
           <div className="grid grid-cols-3 gap-4 pt-4">
             <div className="p-4 rounded-lg bg-card/30 border border-border/50">
-              <p className="text-2xl font-bold text-accent">-21%</p>
+              <p className="text-2xl font-bold text-accent">-25%</p>
               <p className="text-xs text-muted-foreground mt-1">AHT Reduction</p>
             </div>
             <div className="p-4 rounded-lg bg-card/30 border border-border/50">
-              <p className="text-2xl font-bold text-primary">89%</p>
+              <p className="text-2xl font-bold text-primary">93%</p>
               <p className="text-xs text-muted-foreground mt-1">Empathy Score</p>
             </div>
             <div className="p-4 rounded-lg bg-card/30 border border-border/50">
-              <p className="text-2xl font-bold text-accent">+182%</p>
+              <p className="text-2xl font-bold text-accent">+209%</p>
               <p className="text-xs text-muted-foreground mt-1">Sentiment Gain</p>
             </div>
           </div>

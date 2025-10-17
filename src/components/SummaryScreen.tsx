@@ -23,8 +23,8 @@ export const SummaryScreen = ({ onRestart }: SummaryScreenProps) => {
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="text-sm font-medium text-muted-foreground mb-1">Sentiment Improvement</h3>
-                <p className="text-4xl font-bold text-accent">+182%</p>
-                <p className="text-sm text-muted-foreground mt-2">From -0.78 to +0.64</p>
+                <p className="text-4xl font-bold text-accent">+209%</p>
+                <p className="text-sm text-muted-foreground mt-2">From -0.79 to +0.86</p>
               </div>
               <TrendingUp className="w-8 h-8 text-accent" />
             </div>
@@ -34,8 +34,8 @@ export const SummaryScreen = ({ onRestart }: SummaryScreenProps) => {
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="text-sm font-medium text-muted-foreground mb-1">AHT Reduction</h3>
-                <p className="text-4xl font-bold text-primary">21%</p>
-                <p className="text-sm text-muted-foreground mt-2">Saved 1.3 minutes</p>
+                <p className="text-4xl font-bold text-primary">25%</p>
+                <p className="text-sm text-muted-foreground mt-2">Saved 1.6 minutes</p>
               </div>
               <Clock className="w-8 h-8 text-primary" />
             </div>
@@ -45,8 +45,8 @@ export const SummaryScreen = ({ onRestart }: SummaryScreenProps) => {
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="text-sm font-medium text-muted-foreground mb-1">Empathy Score</h3>
-                <p className="text-4xl font-bold text-primary">89%</p>
-                <p className="text-sm text-muted-foreground mt-2">Excellent performance</p>
+                <p className="text-4xl font-bold text-primary">93%</p>
+                <p className="text-sm text-muted-foreground mt-2">Outstanding performance</p>
               </div>
               <Heart className="w-8 h-8 text-primary" />
             </div>
@@ -70,29 +70,36 @@ export const SummaryScreen = ({ onRestart }: SummaryScreenProps) => {
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
               <div>
-                <p className="font-medium">Initial Tone Detection</p>
-                <p className="text-sm text-muted-foreground">Detected frustrated customer about delivery delay (-0.78 sentiment) and high escalation level</p>
+                <p className="font-medium">Initial Frustration Detection</p>
+                <p className="text-sm text-muted-foreground">Identified frustrated customer with -0.79 sentiment and high escalation about delayed express delivery</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
               <div>
-                <p className="font-medium">Suggested Empathetic Response</p>
-                <p className="text-sm text-muted-foreground">Recommended acknowledging frustration and providing immediate action on order status</p>
+                <p className="font-medium">Empathy-First Response Strategy</p>
+                <p className="text-sm text-muted-foreground">Guided agent to lead with understanding and immediate action, improving sentiment to -0.40</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
               <div>
-                <p className="font-medium">Monitored Sentiment Shift</p>
-                <p className="text-sm text-muted-foreground">Tracked positive sentiment change from -0.78 to +0.64 after providing clear timeline</p>
+                <p className="font-medium">Validated Customer Concerns</p>
+                <p className="text-sm text-muted-foreground">Recommended acknowledging express shipping expectations and taking ownership of investigation</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
               <div>
-                <p className="font-medium">Provided Resolution Timeline</p>
-                <p className="text-sm text-muted-foreground">Guided agent to provide specific delivery date and personal follow-up commitment</p>
+                <p className="font-medium">Proactive Reassurance</p>
+                <p className="text-sm text-muted-foreground">Detected nervousness and suggested specific package status confirmation to rebuild trust</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <CheckCircle2 className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
+              <div>
+                <p className="font-medium">Clear Timeline & Follow-up Commitment</p>
+                <p className="text-sm text-muted-foreground">Guided agent to provide specific delivery time and personal monitoring promise, achieving +0.86 final sentiment</p>
               </div>
             </div>
           </div>
