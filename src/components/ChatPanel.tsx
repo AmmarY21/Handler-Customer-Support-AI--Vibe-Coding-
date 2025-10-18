@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Card } from "./ui/card";
+import { ScrollArea } from "./ui/scroll-area";
 
 interface Message {
   id: number;
@@ -101,6 +102,7 @@ const CHAT_SCRIPT: Message[] = [
 export const ChatPanel = ({ onMessageSent, isActive }: ChatPanelProps) => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isActive || currentIndex >= CHAT_SCRIPT.length) return;
@@ -115,6 +117,13 @@ export const ChatPanel = ({ onMessageSent, isActive }: ChatPanelProps) => {
     return () => clearTimeout(timer);
   }, [currentIndex, isActive, onMessageSent]);
 
+  // Auto-scroll to bottom when new messages arrive
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages]);
+
   return (
     <div className="flex flex-col h-full">
       <div className="p-4 border-b border-border bg-card/50">
@@ -122,34 +131,36 @@ export const ChatPanel = ({ onMessageSent, isActive }: ChatPanelProps) => {
         <p className="text-sm text-muted-foreground">Support Ticket #82947 - Delivery Delay</p>
       </div>
       
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
-        {messages.map((message, index) => (
-          <div
-            key={message.id}
-            className={`flex ${message.sender === "agent" ? "justify-end" : "justify-start"} animate-slide-up`}
-            style={{ animationDelay: `${index * 0.1}s` }}
-          >
-            <Card
-              className={`max-w-[80%] p-4 ${
-                message.sender === "customer"
-                  ? message.sentiment && message.sentiment < -0.5
-                    ? "bg-destructive/20 border-destructive/50"
-                    : "bg-secondary border-border"
-                  : "bg-primary/10 border-primary/30"
-              }`}
+      <ScrollArea className="flex-1">
+        <div ref={scrollRef} className="p-4 space-y-4 h-full overflow-y-auto">
+          {messages.map((message, index) => (
+            <div
+              key={message.id}
+              className={`flex ${message.sender === "agent" ? "justify-end" : "justify-start"} animate-slide-up`}
+              style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="flex items-start gap-2">
-                <div className="flex-1">
-                  <p className="text-sm font-medium mb-1">
-                    {message.sender === "customer" ? "Customer" : "You (Agent)"}
-                  </p>
-                  <p className="text-foreground">{message.text}</p>
+              <Card
+                className={`max-w-[80%] p-4 ${
+                  message.sender === "customer"
+                    ? message.sentiment && message.sentiment < -0.5
+                      ? "bg-destructive/20 border-destructive/50"
+                      : "bg-secondary border-border"
+                    : "bg-primary/10 border-primary/30"
+                }`}
+              >
+                <div className="flex items-start gap-2">
+                  <div className="flex-1">
+                    <p className="text-sm font-medium mb-1">
+                      {message.sender === "customer" ? "Customer" : "You (Agent)"}
+                    </p>
+                    <p className="text-foreground">{message.text}</p>
+                  </div>
                 </div>
-              </div>
-            </Card>
-          </div>
-        ))}
-      </div>
+              </Card>
+            </div>
+          ))}
+        </div>
+      </ScrollArea>
       
       <div className="p-4 border-t border-border bg-card/50">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
