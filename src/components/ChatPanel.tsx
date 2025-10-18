@@ -134,7 +134,7 @@ export const ChatPanel = ({ onMessageSent, isActive }: ChatPanelProps) => {
         <p className="text-sm text-muted-foreground">Support Ticket #82947 - Delivery Delay</p>
       </div>
       
-      <ScrollArea className="flex-1" ref={scrollRef}>
+      <ScrollArea className="flex-1 h-full" ref={scrollRef}>
         <div className="p-4 space-y-4">
           {messages.map((message, index) => (
             <div
