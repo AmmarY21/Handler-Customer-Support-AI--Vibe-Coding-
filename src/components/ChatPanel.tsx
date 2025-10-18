@@ -20,81 +20,49 @@ const CHAT_SCRIPT: Message[] = [
   {
     id: 1,
     sender: "customer",
-    text: "Hi, I've been waiting for my order for three days now! This is ridiculous — it was supposed to arrive on Monday, and no one is updating me!",
-    sentiment: -0.79,
+    text: "Hi, I've been waiting for my order for three days now. What's going on?",
+    sentiment: -0.64,
     tone: "Frustrated 😠",
-    escalation: "High"
+    escalation: "Medium"
   },
   {
     id: 2,
     sender: "agent",
-    text: "I'm really sorry for the delay — I completely understand how frustrating this is. Let me check your order status right away.",
-    sentiment: -0.40,
+    text: "I'm really sorry for the delay — I understand how inconvenient this must be. Let me check your order right away.",
+    sentiment: -0.32,
     tone: "Empathetic",
     escalation: "Medium"
   },
   {
     id: 3,
     sender: "customer",
-    text: "Okay… I just don't get why it's taking so long. I paid for express shipping!",
-    sentiment: -0.52,
-    tone: "Concerned",
-    escalation: "Medium"
+    text: "I paid for express shipping, and it still hasn't arrived. That's unacceptable!",
+    sentiment: -0.78,
+    tone: "Angry",
+    escalation: "High"
   },
   {
     id: 4,
     sender: "agent",
-    text: "You're absolutely right — express shipping should be faster. I'll check with the delivery partner immediately to see what caused the delay.",
-    sentiment: -0.22,
-    tone: "Understanding",
-    escalation: "Low"
+    text: "You're absolutely right — that shouldn't happen with express shipping. I'm contacting the courier right now to find out what caused the delay.",
+    sentiment: -0.24,
+    tone: "Accountable",
+    escalation: "Medium"
   },
   {
     id: 5,
     sender: "customer",
-    text: "Thanks. I just hope it's not lost. I've had issues before.",
-    sentiment: -0.28,
-    tone: "Nervous 😟",
-    escalation: "Medium"
+    text: "Okay, I just need to know when I'll actually get it.",
+    sentiment: 0.08,
+    tone: "Neutral",
+    escalation: "Low"
   },
   {
     id: 6,
     sender: "agent",
-    text: "I completely understand your concern. I just checked — your package is still with our courier and marked as In Transit. It's not lost, and I'll make sure you receive an update today.",
-    sentiment: 0.05,
-    tone: "Reassuring",
-    escalation: "Low"
-  },
-  {
-    id: 7,
-    sender: "customer",
-    text: "Okay, that's a relief. When should I expect it to arrive then?",
-    sentiment: 0.12,
-    tone: "Neutral",
-    escalation: "None"
-  },
-  {
-    id: 8,
-    sender: "agent",
-    text: "The courier confirmed it's arriving tomorrow before 6 PM. I'll personally monitor your delivery and message you once it's confirmed delivered.",
-    sentiment: 0.44,
-    tone: "Confident",
-    escalation: "None"
-  },
-  {
-    id: 9,
-    sender: "customer",
-    text: "That's great to hear. Thanks for actually checking — you've been way more helpful than the last agent I talked to.",
+    text: "The courier confirmed it's arriving tomorrow before 6 PM. I'll personally follow up to make sure it's delivered.",
     sentiment: 0.74,
-    tone: "Positive 😊",
-    escalation: "None"
-  },
-  {
-    id: 10,
-    sender: "agent",
-    text: "I really appreciate your patience! I'll keep you updated tomorrow and make sure your delivery arrives smoothly.",
-    sentiment: 0.86,
-    tone: "Friendly",
+    tone: "Confident",
     escalation: "None"
   }
 ];
